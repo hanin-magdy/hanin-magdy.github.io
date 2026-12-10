@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>حنين مجدي — اختبار مواقع وأبلكيشن قبل الإطلاق</title>
+<meta name="description" content="حنين مجدي، QA: اختبار يدوي للمواقع والأبلكيشن قبل الإطلاق، تقرير أخطاء واضح، اختبار API وقواعد بيانات وأتمتة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232a2622'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --page:#f4efec; --card:#fff; --ink:#2a2622; --ink-2:#6b625a; --ink-3:#8f867d;
+  --hair:#e7e3df; --accent:#2f7f72; --soft:#f8f6f4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.serif{font-family:Georgia,"Times New Roman",Times,serif}
+.page{display:none}
+html[data-lang="ar"] [data-lang-block="ar"]{display:block}
+html[data-lang="en"] [data-lang-block="en"]{display:block}
+.card{background:var(--card);max-width:975px;margin:0 auto;padding:34px 56px 64px;min-height:100vh}
+.toolbar{display:flex;direction:ltr;justify-content:flex-end;gap:8px;margin-bottom:30px}
+.lang-btn{
+  min-height:40px;padding:0 14px;border:1px solid var(--hair);border-radius:4px;background:transparent;
+  color:var(--ink-2);font:inherit;font-size:13px;cursor:pointer;line-height:1;
+}
+.lang-btn:hover{border-color:#cfc9c3;color:var(--ink)}
+.lang-btn[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:600}
+h1{font-family:Georgia,"Times New Roman",Times,serif;font-weight:400;font-size:40px;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px}
+.role{font-size:12.5px;letter-spacing:.02em;color:var(--ink-3);margin:0 0 22px}
+.intro{font-size:15px;line-height:1.8;color:#4b433c;margin:0 0 6px;max-width:64ch}
+.group{margin-top:46px}
+.group-label{font-size:11px;letter-spacing:.14em;color:#b3aaa1;margin:0 0 6px}
+h2{font-family:Georgia,"Times New Roman",Times,serif;font-weight:400;font-size:21px;margin:0 0 16px}
+.rows{border-bottom:1px solid var(--hair)}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;padding:14px 0;border-top:1px solid var(--hair)}
+.row-main{flex:1 1 260px;min-width:0}
+.row-name{font-size:14.5px;font-weight:600;margin:0 0 4px}
+.row-detail{font-size:13.8px;line-height:1.65;color:var(--ink-2);margin:0}
+.row-value{font-size:13px;color:var(--accent);white-space:nowrap;margin-inline-start:auto}
+.row-value.ltr{direction:ltr;unicode-bidi:isolate}
+.row-only .row-name{margin:0}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{position:relative;padding:7px 0;padding-inline-start:18px;font-size:14px;line-height:1.7;color:#4b433c}
+ul.plain li::before{content:"▪";position:absolute;inset-inline-start:0;top:7px;font-size:12px;color:var(--ink)}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;border-bottom:1px solid var(--hair)}
+ol.steps li{counter-increment:s;position:relative;padding:13px 0;padding-inline-start:34px;border-top:1px solid var(--hair);font-size:14px;line-height:1.7;color:#4b433c}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:13px;font-size:12px;color:var(--ink-3)}
+.note{background:var(--soft);border-radius:4px;padding:14px 16px;margin-top:18px}
+.note b{display:block;font-size:13.5px;margin-bottom:5px}
+.note p{margin:0;font-size:13.3px;line-height:1.7;color:var(--ink-2)}
+p.body{font-size:14.5px;line-height:1.85;color:#4b433c;margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+a.btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:13.5px;padding:10px 16px;border-radius:4px;border:1px solid #d9d4cf;color:var(--ink);background:#fff}
+a.btn:hover{border-color:#bdb6ae}
+a.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+a.btn.primary:hover{background:#3a342e}
+.closing{font-size:12.3px;line-height:1.75;color:#9a9188;margin:44px 0 0;padding-top:20px;border-top:1px solid var(--hair)}
+@media (max-width:640px){
+  .card{padding:22px 22px 48px}
+  .toolbar{margin-bottom:22px}
+  h1{font-size:31px}
+  .intro{font-size:14.5px}
+  .group{margin-top:38px}
+  .row-main{flex:1 1 100%}
+  .row-value{margin-inline-start:0}
+  .closing{margin-top:36px}
+}
+</style>
+</head>
+<body>
+
+<main class="card">
+
+  <div class="toolbar" role="group" aria-label="Language / اللغة">
+    <button class="lang-btn" type="button" data-set-lang="ar" aria-pressed="true">العربية</button>
+    <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">English</button>
+  </div>
+
+  <!-- ================= ARABIC ================= -->
+  <div class="page" data-lang-block="ar" dir="rtl" lang="ar">
+    <h1>حنين مجدي</h1>
+    <p class="role">اختبار مواقع وأبلكيشن قبل الإطلاق</p>
+    <p class="intro">بختبر مواقع وأبلكيشنات قبل ما تنزل للسوق، وبسلم تقرير فيه كل مشكلة بخطوات إعادةها وصورة. أنا في بداية طريقي في الـQA، وده اللي بيخلّي سعري أقل من الأجنسي وردّي أسرع.</p>
+
+    <section class="group">
+      <p class="group-label">01</p>
+      <h2>أنا بعمل إيه</h2>
+      <div class="rows">
+        <div class="row"><div class="row-main"><p class="row-name">اختبار يدوي كامل قبل الإطلاق</p><p class="row-detail">بمشي على الموقع أو الأبلكيشن زي المستخدم الحقيقي، وأغطي التسجيل والدخول والدفع وأي حاجة أساسية في الشغل.</p></div></div>
+        <div class="row"><div class="row-main"><p class="row-name">تقرير أخطاء واضح</p><p class="row-detail">كل مشكلة بخطوات إعادةها، وأثرها على المستخدم، وصورة للشاشة. من غير كلام تقني مالوش لازمة.</p></div></div>
+        <div class="row"><div class="row-main"><p class="row-name">اختبار الـAPI</p><p class="row-detail">بختبر الـAPI في Postman، وأتأكد إن الردود صح وإن الحالات الغلط بتتعامل صح.</p></div></div>
+        <div class="row"><div class="row-main"><p class="row-name">أتمتة اختبارات الويب</p><p class="row-detail">Java وSelenium وTestNG، لما تحتاج اختبارات تتكرر لوحدها مع كل تعديل بدل ما تتعاد باليد.</p></div></div>
+        <div class="row"><div class="row-main"><p class="row-name">اختبار قواعد البيانات</p><p class="row-detail">بختبر قاعدة بيانات MySQL، والعلاقات والـjoins والـviews، وأتأكد إن البيانات بتتحفظ وبتترجع صح.</p></div></div>
+      </div>
+    </section>
+
+    <section class="group">
+      <p class="group-label">02</p>
+      <h2>لمين الخدمة دي</h2>
+      <ul class="plain">
+        <li>بيزنس بيفتح موقع أو متجر جديد ومحتاج يتأكد إن كل حاجة شغالة قبل ما يبدأ إعلانات.</li>
+        <li>فريق تطوير صغير مش عنده حد متفرغ للاختبار.</li>
+        <li>مطوّر خلّص الشغل ومحتاج عين تانية تراجعه قبل التسليم.</li>
+      </ul>
+    </section>
+
+    <section class="group">
+      <p class="group-label">03</p>
+      <h2>الشغل بيمشي إزاي</h2>
+      <ol class="steps">
+        <li>تبعتلي لينك الموقع أو الأبلكيشن، وتقولي أهم حاجة عندك.</li>
+        <li>أختبر وأسجل كل مشكلة بلقطة شاشة.</li>
+        <li>تستلم تقرير مرتب: المشكلة، خطوات إعادةها، أثرها، وصورتها.</li>
+        <li>تراجع التقرير، وأجاوب على أي سؤال بعد التسليم.</li>
+      </ol>
+    </section>
+
+    <section class="group">
+      <p class="group-label">04</p>
+      <h2>شغل أقدر أوريه لك</h2>
+      <div class="rows">
+        <div class="row"><div class="row-main"><p class="row-name">Guru99 Bank</p><p class="row-detail">دورة اختبار يدوي كاملة على تطبيق بنك تجريبي، من خطة الاختبار للتقرير النهائي</p></div><span class="row-value">63 حالة · 14 موديول · 6 عيوب</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">ParaBank</p><p class="row-detail">تسجيل ودخول واسترجاع حساب وتحويلات وجلسة على تطبيق بنك تجريبي</p></div><span class="row-value">16 حالة · 8 عيوب</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">Library API</p><p class="row-detail">مجموعة Postman بتشتغل بـNewman، وبتتأكد إن العنصر المحذوف فعلًا رجع 404</p></div><span class="row-value">54 من 54</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">QA Automation Framework</p><p class="row-detail">إطار أتمتة بـJava وSelenium وTestNG بنمط Page Object وتقرير Allure</p></div><span class="row-value">9 اختبارات</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">Enterprise Selenium Suite</p><p class="row-detail">اختبارات آلية على موقع تدريبي بـ16 كلاس صفحة وانتظارات صريحة</p></div><span class="row-value">15 اختبار</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">Company Database</p><p class="row-detail">قاعدة بيانات MySQL، بجداول وعلاقات واستعلامات واختبارات سلبية</p></div><span class="row-value">MySQL</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">CareTab Database</p><p class="row-detail">قاعدة بيانات منصة رعاية صحية، 5 جداول و4 استعلامات واختبارات سلبية</p></div><span class="row-value">5 جداول</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">CareTab Test Cases</p><p class="row-detail">تصميم حالات اختبار وربطها بالمتطلبات لمنصة رعاية صحية</p></div><span class="row-value">18 حالة</span></div>
+      </div>
+      <p class="body" style="margin-top:16px">8 مشاريع QA، كلها مفتوحة على GitHub وتقدر تفتحها وتشوف الملفات بنفسك.</p>
+    </section>
+
+    <section class="group">
+      <p class="group-label">05</p>
+      <h2>السعر</h2>
+      <p class="body">السعر بيتحدد على حسب حجم الموقع أو الأبلكيشن، وعدد الشاشات، والوقت اللي محتاجه. تبعتلي التفاصيل وأنا أرد عليك برقم واضح قبل ما نبدأ، والرقم ده هو اللي بتدفعه.</p>
+      <div class="note"><b>قبل ما نبدأ</b><p>بنحدد مع بعض إيه اللي هختبره بالظبط وإيه اللي برّه الشغل، عشان مفيش حاجة تطلع مفاجأة في الآخر.</p></div>
+    </section>
+
+    <section class="group">
+      <p class="group-label">06</p>
+      <h2>التواصل</h2>
+      <div class="rows">
+        <div class="row row-only"><p class="row-name">واتساب</p><span class="row-value ltr">+20 100 559 0862</span></div>
+        <div class="row row-only"><p class="row-name">إيميل</p><span class="row-value">haninmagdyh@gmail.com</span></div>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://wa.me/201005590862">واتساب <span aria-hidden="true">↖</span></a>
+        <a class="btn" href="mailto:haninmagdyh@gmail.com">إيميل <span aria-hidden="true">↖</span></a>
+        <a class="btn" href="https://github.com/hanin-magdy">GitHub <span aria-hidden="true">↖</span></a>
+      </div>
+    </section>
+
+    <p class="closing">الأرقام اللي فوق متأكدة من مشاريع GitHub بتاريخ 10 ديسمبر 2026. الشغل على تطبيقات تجريبية، مش على عملاء.</p>
+  </div>
+
+  <!-- ================= ENGLISH ================= -->
+  <div class="page" data-lang-block="en" dir="ltr" lang="en">
+    <h1>Hanin Magdy</h1>
+    <p class="role">Testing websites and apps before launch</p>
+    <p class="intro">I test websites and apps before they go live, and hand you a report with every problem, how to reproduce it, and a screenshot. I'm early in my QA career, which keeps my price below an agency's and my replies quick.</p>
+
+    <section class="group">
+      <p class="group-label">01</p>
+      <h2>What I do</h2>
+      <div class="rows">
+        <div class="row"><div class="row-main"><p class="row-name">A full manual pass before launch</p><p class="row-detail">I go through the site or app the way a real user would, covering sign-up, login, payment and anything the business depends on.</p></div></div>
+        <div class="row"><div class="row-main"><p class="row-name">A bug report you can act on</p><p class="row-detail">Every problem with the steps to reproduce it, what it costs the user, and a screenshot. No jargon for its own sake.</p></div></div>
+        <div class="row"><div class="row-main"><p class="row-name">API testing</p><p class="row-detail">I test the endpoints in Postman and check that responses are right and that bad input is handled properly.</p></div></div>
+        <div class="row"><div class="row-main"><p class="row-name">Web test automation</p><p class="row-detail">Java, Selenium and TestNG, for tests that should run again after every change instead of being repeated by hand.</p></div></div>
+        <div class="row"><div class="row-main"><p class="row-name">Database testing</p><p class="row-detail">MySQL: relationships, joins and views, and checking that data is stored and returned correctly.</p></div></div>
+      </div>
+    </section>
+
+    <section class="group">
+      <p class="group-label">02</p>
+      <h2>Who this is for</h2>
+      <ul class="plain">
+        <li>A business opening a new site or online store that needs to know it works before spending on ads.</li>
+        <li>A small development team with nobody free to test.</li>
+        <li>A developer who has finished the work and wants a second pair of eyes before handover.</li>
+      </ul>
+    </section>
+
+    <section class="group">
+      <p class="group-label">03</p>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>You send me the link or the build, and tell me what matters most.</li>
+        <li>I test it and capture each problem with a screenshot.</li>
+        <li>You get a clear report: the problem, the steps, the impact, the screenshot.</li>
+        <li>You go through it, and I answer any question after delivery.</li>
+      </ol>
+    </section>
+
+    <section class="group">
+      <p class="group-label">04</p>
+      <h2>Work you can check</h2>
+      <div class="rows">
+        <div class="row"><div class="row-main"><p class="row-name">Guru99 Bank</p><p class="row-detail">A full manual testing cycle on a demo banking app, from test plan to summary report</p></div><span class="row-value">63 cases · 14 modules · 6 defects</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">ParaBank</p><p class="row-detail">Registration, login, account recovery, transfers and session handling on a demo bank</p></div><span class="row-value">16 cases · 8 defects</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">Library API</p><p class="row-detail">A Postman collection run in Newman, including a check that a deleted record returns 404</p></div><span class="row-value">54 of 54</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">QA Automation Framework</p><p class="row-detail">Java, Selenium and TestNG with a Page Object structure and Allure reporting</p></div><span class="row-value">9 tests</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">Enterprise Selenium Suite</p><p class="row-detail">Automated tests across 16 page classes with explicit waits on a practice site</p></div><span class="row-value">15 tests</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">Company Database</p><p class="row-detail">MySQL database testing: tables, relationships, queries and negative tests</p></div><span class="row-value">MySQL</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">CareTab Database</p><p class="row-detail">A healthcare platform database: 5 tables, 4 queries and negative tests</p></div><span class="row-value">5 tables</span></div>
+        <div class="row"><div class="row-main"><p class="row-name">CareTab Test Cases</p><p class="row-detail">Test cases designed and traced back to requirements for a healthcare platform</p></div><span class="row-value">18 cases</span></div>
+      </div>
+      <p class="body" style="margin-top:16px">8 QA projects, all public on GitHub, so you can open them and read the files yourself.</p>
+    </section>
+
+    <section class="group">
+      <p class="group-label">05</p>
+      <h2>Price</h2>
+      <p class="body">The price depends on the size of the site or app, how many screens it has, and how long the testing takes. Send me the details and I will come back with a clear number before we start, and that number is what you pay.</p>
+      <div class="note"><b>Before we start</b><p>We agree on what I test and what sits outside the scope, so nothing comes as a surprise at the end.</p></div>
+    </section>
+
+    <section class="group">
+      <p class="group-label">06</p>
+      <h2>Contact</h2>
+      <div class="rows">
+        <div class="row row-only"><p class="row-name">WhatsApp</p><span class="row-value ltr">+20 100 559 0862</span></div>
+        <div class="row row-only"><p class="row-name">Email</p><span class="row-value">haninmagdyh@gmail.com</span></div>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://wa.me/201005590862">WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="mailto:haninmagdyh@gmail.com">Email <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/hanin-magdy">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <p class="closing">The figures above are checked against GitHub projects as of 10 December 2026. The work is on practice applications, not client work.</p>
+  </div>
+
+</main>
+
+<script>
+(function () {
+  var titles = {
+    ar: "حنين مجدي — اختبار مواقع وأبلكيشن قبل الإطلاق",
+    en: "Hanin Magdy — QA testing before launch"
+  };
+  function setLang(lang) {
+    var html = document.documentElement;
+    html.setAttribute("data-lang", lang);
+    html.setAttribute("lang", lang);
+    html.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    document.title = titles[lang];
+    var btns = document.querySelectorAll("[data-set-lang]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-set-lang") === lang ? "true" : "false");
+    }
+    try {
+      if (location.hash !== "#" + lang) history.replaceState(null, "", "#" + lang);
+    } catch (e) {}
+  }
+  var initial = (location.hash || "").replace("#", "");
+  setLang(initial === "en" ? "en" : "ar");
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    while (t && t !== document.body) {
+      if (t.getAttribute && t.getAttribute("data-set-lang")) { setLang(t.getAttribute("data-set-lang")); return; }
+      t = t.parentNode;
+    }
+  });
+})();
+</script>
+</body>
+</html>
